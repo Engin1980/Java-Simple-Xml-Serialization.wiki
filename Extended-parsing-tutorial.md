@@ -59,7 +59,36 @@ public class Person {
   private List<Phone> phones;
 }
 </pre>
+Address class. Note that <code>gps</code> is marked <code>@XmlOptional</code>:
+<pre>
+public class Address {
+  private String city;
+  private String street;
+  private String houseNumber;
+  @XmlOptional
+  private Gps gps = null;
+}
+</pre>
+Phone class is abstract and has two descendants. Note that the fields are declared in the superclass but will be read too.
+<pre>
+public abstract class Phone {
+  private String prefix;
+  private String number;
+}
 
+public class HomePhone extends Phone {
+}
+
+public class MobilePhone extends Phone {
+}
+</pre>
+Simple GPS class at the end:
+<pre>
+public class Gps {
+  private double latitude;
+  private double longitude;
+}
+</pre>
 ## Basic initialization
 This is init
 
