@@ -10,7 +10,7 @@ This article describes the brief usage of the project for XML file reading into 
 
 <h1 id="pre"> Prerequisites</h1>
 
-The XMl file will have following content.
+The XML file will have following content.
 
 <pre>
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
@@ -97,7 +97,7 @@ public class Gps {
 <h1 id="init">Basic initialization</h1>
 
 For the parsing, we need only 3 things:
-* path to XMl file which will be used as a data source,
+* path to XML file which will be used as a data source,
 * target object into which the data will be filled in (this is different from the common serialization, where this object is created during deserialization),
 * instance of <code>XmlSerializer</code> class.
 
@@ -117,7 +117,7 @@ ser.fillObject(FILE_NAME, db);
 
 <h2 id="sett">Adjusting custom settings</h2>
 
-However, in most cases the serialization process needs to be adjusted. To do so, you will need to create and set _settings_ object and then pass it to <code>XmlSerializer</code> constructor.
+However, in most cases, the serialization process needs to be adjusted. To do so, you will need to create and set _settings_ object and then pass it to a <code>XmlSerializer</code> constructor.
 
 <pre>
 // settings intialization
@@ -148,11 +148,13 @@ Exactly to say, in our XML file, all elements inside any "persons" element which
 
 <h2 id="inhList">List items as sub-types of supertype</h2>
 
-Sometimes you may need to fill list with items of different type. In our case, a phone number may be either mobile phone or home phone. The first point is that those items must differ in element name in the list - see &lt;phones&gt; of the first person in the XML file.
+Sometimes you may need to fill a list with items of different types. In our case, a phone number may be either a mobile phone or home phone. The first point is that those items must differ in element name in the list - see &lt;phones&gt; of the first person in the XML file.
 Second part follows the previous section - as phones is the list, there must exist a mapping for this list defining which class instances will be used. In our case, there will be two possibilities
 * elements named &lt;mobilePhone&gt; will be mapped into <code>MobilePhone</code> class,
 * elements named &lt;homePhone&gt; will be mapped into <code>HomePhone</code> class.
+
 Therefore we will have to use another overload of the constructor of <code>XmlListItemMaping</code> class by adding middle parameter defining the name of the item-subelement.
+
 <pre>
 settings.getListItemMapping().add(
     new XmlListItemMapping("phones", "homePhone", HomePhone.class)
@@ -165,7 +167,7 @@ settings.getListItemMapping().add(
 
 <h1 id="custValPars">Custom value parsing</h1>
 
-In some cases, you may need to define own parsing of some kind of let-say "value-type", like color, date, time, etc., which are typically saved as string attribute (like "2015-04-23" for date) but in code they are represented by a class.
+In some cases, you may need to define own parsing of some kind of let-say "value-type", like color, date, time, etc., which are typically saved as string attribute (like "2015-04-23" for date) but in the code they are represented by a class.
 
 For this case, when value is set in the xml-attribute or as a value of xml-element, you will need to create custom implementation of <code>IValueParser</code> interface, like:
 
