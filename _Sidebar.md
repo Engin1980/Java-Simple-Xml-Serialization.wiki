@@ -4,3 +4,4 @@
 
 **Common concepts**
 * [Null](Null)
+* [Creating instances](Custom-instance-creator)
