@@ -19,4 +19,9 @@ or as a text of xml-element, like
 &lt;/person&gt;
 </pre>
 
-To use different _null string_ adjust the string in the serializer settings using the property <code>nullString</code>.
+To use different _null string_ adjust the string in the serializer settings using the property <code>nullString</code>, like
+
+<pre>
+Settings settings = new Settings();
+settings.setNullString("--null--");
+</pre>
