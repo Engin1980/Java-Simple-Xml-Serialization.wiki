@@ -25,4 +25,15 @@ Some creators has already been defined in <code>eng.eSystem.xmlSerialization.com
 ## Example
 ### AWT Color instance creator
 
-<code>java.awt.Color</code> class cannot be instantialized using parameter-less constructor. An example of color creator can be found in [repository](../src/eng/eSystem/xmlSerialization/common/instanceCreators/AwtColorCreator.java).
+<code>java.awt.Color</code> class cannot be instantialized using parameter-less constructor. An example of color creator can be found in [repository](../master/src/eng/eSystem/xmlSerialization/common/instanceCreators/AwtColorCreator.java).
+
+### AWT Color instance creator usage
+
+You need to create settings, register instance creator in the settings and create the serializer using the settings.
+
+<pre>
+Settings settings = new Settings();
+settings.getInstanceCreators().add(new AwtColorCreator());
+XmlSerializer serializer = new XmlSerializer(settings);
+Object o = serializer.deserialize(xmlFileName, Type.class);
+</pre>
